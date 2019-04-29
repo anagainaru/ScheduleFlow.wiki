@@ -1,4 +1,4 @@
-The code comes with a small example of a 10 job simulation.
+The simulator comes with a small example of a 10 job simulation.
 
 `python run_simple_example.py`
 
@@ -6,9 +6,8 @@ The code comes with a small example of a 10 job simulation.
 
 **Requirements** 
 
-<pre>
 Generating GIFs for simulations requires <b>pdflatex</b> and <b>convert</b> from ImageMagick.
-</pre>
+
 
 **Details**
 
@@ -78,11 +77,11 @@ Example GIFs generated:
 
 Reservation-based scheduler simulation
 
-![Batch scheduler](https://github.com/anagainaru/SchedulerSimulator/tree/master/docs/batch.png)
+![Batch scheduler](https://github.com/anagainaru/SchedulerSimulator/blob/master/docs/batch.png)
 
 Reservation-based scheduler simulation
 
-![Batch scheduler](https://github.com/anagainaru/SchedulerSimulator/tree/master/docs/online.png)
+![Batch scheduler](https://github.com/anagainaru/SchedulerSimulator/blob/master/docs/online.png)
 
 <sup>* Depeding on the requirements of the jobs, the scheduler might give
 other execution orders for the submitted jobs.</sup>
