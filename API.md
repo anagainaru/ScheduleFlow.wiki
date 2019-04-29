@@ -2,6 +2,8 @@ The following image presents an overview of the classes used by the simulator (p
 
 ![ScheduleFlow class diagram](https://github.com/anagainaru/SchedulerSimulator/blob/master/docs/diagram.png)
 
+---
+
 The **Application** object defines the simulated applications. The user must define:
 * the number of processing units required by each application
 * the submission_time
@@ -9,39 +11,36 @@ The **Application** object defines the simulated applications. The user must def
 * request walltimes (series of request times for consecutive failures)
 * optional, a resubmission factor in case the user wishes to resubmit the application until successful
 
-The Application classes uses an **JobChangeType** object internally in order to keep track of changes to any of its parameters. By default, 
+The Application classes uses an **JobChangeType** object internally in order to keep track of changes to any of its parameters. By default, an application is resubmitted in case of a failure by using the request walltimes in the given sequence. Once all values in the sequence have been used and the last request is still smaller than the walltime, the applications fails without being resubmitted. If the resubmission factor is provided, the application will be resubmitted even after the last request value in the sequence by increasing this last value with the given factor until the application is successfully executed. 
+
+---
 
 The **Scheduler** class defines the methods and policies defined by a scheduler. Currently it has two implementations:
  * a reservation-based batch scheduler that schedules applications in batches (creates reservations for all applications in a batch in advanced)
  * an online scheduler that chooses the next job to schedule each time a job finishes
+
 Both schedulers use a Larger Jobs first policy in which larger jobs are scheduled before small ones (to increase the utilization of the machine). The batch scheduler implements a backfilling algorithm that uses small jobs (that have not yet been given a reservation) to fill in the gaps created by underestimating the walltime (request time < walltime).
-Creating a schedule requires:
+
+Creating a schedule requires from the user to provide:
  * a system
  * the batch size (in case the Batch Scheduler is used)
 
-The **System** object is defined by 
-* the total number of processing units
+The **System** object is defined by the total number of processing units it contains.
 Internally, it keeps track of free and used nodes during the simulation
 
+---
 
-Simulator
-- generate_gif
-- check_correctness
-- output_method
-- run_scenario(scheduler, job_list)
-EventQueue
-- internal, used by the runtime to implement the event queue
-	EventType
-	- internal to EventQueue (defines the types of events)
+The **Simulator** class defines global simulation parameters and can run multiple scenarios within these parameters. Upon creation, the user must define:
+* generate_gif: if the simulation will create an animation with every job schedule
+* check_correctness: if the simulation should check for correctness of the final schedule
+* output_method: stdout or a file pointer
 
-Runtime
-- internal used by the simulator to interact with the scheuler
-- workload (list of Jobs)
-- scheduler
+Users can use the **run_scenario** method to trigger a scheduling simulation by providing:
+ * the scheduler to be used (one of the classes inheriting the Scheduler object) 
+ * a list of applications 
 
-VizEngine
--internal used by the simulator to generate the GIFs
-	TexGenerator
-	- internal used by VizEngine to create the tex files used by convert
+Internally, the Simulator uses a Runtime object to keep track of all the events and to interact with the scheuler and the system. The Runtime uses an EventQueue object to implement the queue of events related to the states a job goes through during scheduling (job in the waiting queue, job start, job end, new schedule is triggered). 
+
+In addition, The Simulator internally uses a Visualization Engine for generating the GIF animation and a Statistics Engine for providing different metrics (system utilization, job response time, job wait time) for a simulation. 
 
 
