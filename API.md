@@ -1,0 +1,1 @@
+![ScheduleFlow class diagram](https://github.com/anagainaru/SchedulerSimulator/blob/master/docs/diagram.png)
