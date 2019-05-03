@@ -14,7 +14,7 @@ The **Application** object defines the simulated applications. The user must def
 The Application classes uses an **JobChangeType** object internally in order to keep track of changes to any of its parameters. By default, an application is resubmitted in case of a failure by using the request walltimes in the given sequence. Once all values in the sequence have been used and the last request is still smaller than the walltime, the applications fails without being resubmitted. If the resubmission factor is provided, the application will be resubmitted even after the last request value in the sequence by increasing this last value with the given factor until the application is successfully executed. 
 
 Example usage:
-`job = Application(10, 0, 120, [100, 130])`
+`job = ScheduleFlow.Application(10, 0, 120, [100, 130])`
 creates an application requiring 10 processing units, submitted at time 0 (from the start of the simulation), requiring 120 time units to complete and requesting two submissions (one of 100 time units that will end in a failure and the second of 130 time units).
 
 ---
@@ -33,7 +33,7 @@ The **System** object is defined by the total number of processing units it cont
 Internally, it keeps track of free and used nodes during the simulation
 
 Example usage:
-`sch = Scheduler.BatchScheduler(System(10))`
+`sch = ScheduleFlow.BatchScheduler(ScheduleFlow.System(10))`
 creates a Batch Scheduler over a system of 10 processing units.
 
 ---
@@ -53,9 +53,9 @@ In addition, The Simulator internally uses a Visualization Engine for generating
 
 Example usage:
 ```
-    simulator = Simulator.Simulator(check_correctness=True,
-                                    generate_gif=False,
-                                    output_file_handler=sys.stdout)
+    simulator = ScheduleFlow.Simulator(check_correctness=True,
+                                       generate_gif=False,
+                                       output_file_handler=sys.stdout)
     simulator.run_scenario("test", sch, job_list=job_list)
 ```
 creates a Simulation that checks for correctness, does not generate an animation and prints the statistics on stdout. The code runs the "test" scenario using the sch scheduler and the job_list list of applications. 
