@@ -4,5 +4,5 @@ Welcome to the wiki for **ScheduleFlow**, an open source simulator for HPC sched
 
 The ScheduleFlow software consists of a series of scripts and classes that offer an API allowing users to create simulation scenarios for online and reservation-based batch schedulers. 
 
-<sub><sup>Currently working with python 3.</sup></sub> <br/>
-<sub><sup>For python 2, enum34 needs to be installed (`pip install enum34`) </sup></sub>
+<sub>Currently working with python 3.</sub> <br/>
+<sub>For python 2, enum34 needs to be installed (`pip install enum34`) </sub>
