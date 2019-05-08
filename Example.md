@@ -2,7 +2,7 @@ The simulator comes with a small example of a 10 job simulation.
 
 `python run_simple_example.py`
 
-<sup>* Tested with python 3.7 (numpy and scipy installed)</sup>
+<sup>* Tested with python 3.7 (including numpy and scipy)</sup>
 
 **Requirements** 
 
