@@ -1,6 +1,6 @@
 The following image presents an overview of the classes used by the simulator (purple rectangles identify internal objects; teal rectangles represent the user defined objects during simulation). 
 
-![ScheduleFlow class diagram](https://github.com/anagainaru/SchedulerSimulator/blob/master/docs/api.png)
+![ScheduleFlow class diagram](https://github.com/anagainaru/ScheduleFlow/blob/master/docs/wiki/api.png)
 
 ---
 
